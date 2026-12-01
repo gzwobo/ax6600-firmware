@@ -31,7 +31,7 @@ repositories:
     watched_paths:
     - README.md
     - .github/workflows/build_wrt.yml
-    - wrt_core/pre_clone_action.sh
+    - wrt_core/ci/pre_clone_action.sh
     - wrt_core/compilecfg/jdcloud_ipq60xx_immwrt.ini
   fallback-upstream:
     role: fallback-source

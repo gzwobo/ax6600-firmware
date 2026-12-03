@@ -1,1 +1,42 @@
-{}
+{
+  "reference-device-repo": {
+    "README.md": {
+      "sha256": "7f8a195a4090fe6d6d28a68643c9e956d3b9f4f03464f5069dfd22f206528167",
+      "category": "blocked"
+    },
+    ".github/workflows/QCA-ALL.yml": {
+      "sha256": "824c62b67b3f7cf241b0b07d5930f9af53818a076df3b09a105f346eac9e2b1b",
+      "category": "workflow-absorb"
+    },
+    "Scripts/Packages.sh": {
+      "sha256": "c58a8ecec9524c59b17ab9522881222d239fccc775c37964047b83d64e8c90d2",
+      "category": "ai-review"
+    },
+    "Scripts/Settings.sh": {
+      "sha256": "4d1b626cffd8632430fe3444587aaa685bc633132b2db9c6c0277073afded495",
+      "category": "ai-review"
+    },
+    "Config/IPQ60XX-WIFI-YES.txt": {
+      "sha256": "686556f83867d59250756c618263813406d7f62b1e5808d52c97a89acb82b8fa",
+      "category": "config-absorb"
+    }
+  },
+  "reference-structure-repo": {
+    "README.md": {
+      "sha256": "126f44132fcef2ce65526bc2366d9776d6ba1bfe43ed7abb970de01b7d3a5c8c",
+      "category": "manual-review"
+    },
+    ".github/workflows/build_wrt.yml": {
+      "sha256": "d2e443506b0d4981a915a0671432184652b0948464d55f1e86efba9f820578ee",
+      "category": "workflow-absorb"
+    },
+    "wrt_core/ci/pre_clone_action.sh": {
+      "sha256": "b1581439e7eb69235906f31ef4d172a1367266b4f25c3d022b5c1c70eb76af64",
+      "category": "manual-review"
+    },
+    "wrt_core/compilecfg/jdcloud_ipq60xx_immwrt.ini": {
+      "sha256": "1d12a22681f80779178dec0e0e9ba2f2f464ca9e11ba97029a27c92d71fbafee",
+      "category": "manual-review"
+    }
+  }
+}

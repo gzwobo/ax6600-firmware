@@ -27,8 +27,8 @@ release:
     - "docker"
 
 network_defaults:
-  lan_ip: "10.0.0.1"
-  ssid: "AX6600"
+  lan_ip: "192.168.2.1"
+  ssid: "kam"
   wifi_password_hint: "set-after-flash"
   theme: "argon"
   luci_lang: "zh_cn"

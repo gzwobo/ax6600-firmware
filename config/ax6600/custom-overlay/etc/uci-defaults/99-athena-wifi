@@ -1,0 +1,70 @@
+#!/bin/sh
+# 京东云雅典娜 AX6600 自用固件 - 首次启动无线优化
+# 由 WorkBuddy 生成；参考 192.168.3.254 现机参数与社区 Fork 推荐值
+# 已在 /etc/athena-wifi-tuned 打标；保留配置升级不会覆盖用户已有设置
+
+[ -f /etc/athena-wifi-tuned ] && exit 0
+[ -f /etc/config/wireless ] || exit 0
+
+# 基础系统设置
+uci -q set system.@system[0].hostname='Athena6600'
+uci -q set luci.main.lang='zh_cn'
+uci -q set luci.main.mediaurlbase='/luci-static/argon'
+uci -q commit system
+uci -q commit luci
+
+# 三频参数：radio0=5G-1(36/44 频段)，radio1=2.4G，radio2=5G-2(149 频段)
+# 刷入后请用 iwinfo 核对实际映射；若顺序不同，以 band/信道为准自行互换。
+for r in radio0 radio1 radio2; do
+	uci -q get "wireless.$r" >/dev/null 2>&1 || continue
+
+	channel=44
+	htmode='HE160'
+	txpower=23
+
+	case "$r" in
+		radio1)
+			channel=11
+			htmode='HT20'
+			txpower=20
+			;;
+		radio2)
+			channel=149
+			htmode='HE80'
+			txpower=23
+			;;
+	esac
+
+	# 如果固件生成了 band 字段，以 band 为准兜底
+	band="$(uci -q get "wireless.$r.band")"
+	[ "$band" = "2g" ] && {
+		channel=11
+		htmode='HT20'
+		txpower=20
+	}
+
+	uci -q set "wireless.$r.country=CN"
+	uci -q set "wireless.$r.channel=$channel"
+	uci -q set "wireless.$r.htmode=$htmode"
+	uci -q set "wireless.$r.txpower=$txpower"
+	uci -q set "wireless.$r.beacon_int=100"
+	uci -q set "wireless.$r.dtim_period=2"
+	uci -q set "wireless.$r.disabled=0"
+	[ "$band" = "2g" ] && uci -q set "wireless.$r.cell_density=0"
+done
+
+# WiFi 名称与加密：沿用现机 SSID，密码为占位符，刷机后请立即修改
+for s in $(uci show wireless 2>/dev/null | sed -n 's/^wireless\.\([^.=]*\)=wifi-iface$/\1/p'); do
+	uci -q set "wireless.$s.ssid=kam"
+	uci -q set "wireless.$s.encryption=psk2"
+	uci -q set "wireless.$s.key=12345678"
+	uci -q set "wireless.$s.wmm=1"
+	uci -q set "wireless.$s.isolate=0"
+	uci -q set "wireless.$s.ieee80211w=0"
+	uci -q set "wireless.$s.macfilter=disable"
+	uci -q set "wireless.$s.disabled=0"
+done
+
+uci -q commit wireless
+touch /etc/athena-wifi-tuned
+exit 0

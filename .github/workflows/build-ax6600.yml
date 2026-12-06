@@ -142,6 +142,12 @@ jobs:
             --manifest targets/ax6600/manifest.yml \
             --output build/ax6600/runtime-overlay/etc/uci-defaults/99-ax6600-defaults
 
+      - name: Add custom Athena WiFi defaults
+        run: |
+          mkdir -p build/ax6600/runtime-overlay/etc/uci-defaults
+          cp config/ax6600/custom-overlay/etc/uci-defaults/99-athena-wifi build/ax6600/runtime-overlay/etc/uci-defaults/
+          chmod +x build/ax6600/runtime-overlay/etc/uci-defaults/99-athena-wifi
+
       - name: Assemble config
         run: |
           EXTRA_ARGS=""

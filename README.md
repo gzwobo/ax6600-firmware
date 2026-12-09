@@ -12,7 +12,7 @@ English documentation is available below.
 - OpenWrt target：`qualcommax/ipq60xx`
 - 默认源码：`zhyzhaogit/ax6600-source@ax6600-stable`
 - 固件产物：同时生成 `factory.bin` 和 `sysupgrade.bin`
-- 默认 LAN：`10.0.0.1`
+- 默认 LAN：`192.168.2.1`
 - 默认主题：`luci-theme-argon`
 - 默认语言：中文优先，语言包按可用性尽量集成
 - 包管理：使用新版 `apk` 生态，不混用 `opkg` / iStore
@@ -159,7 +159,7 @@ This repository is the product layer of the firmware line. It does not simply co
 - OpenWrt target: `qualcommax/ipq60xx`
 - Default source: `zhyzhaogit/ax6600-source@ax6600-stable`
 - Firmware artifacts: both `factory.bin` and `sysupgrade.bin`
-- Default LAN: `10.0.0.1`
+- Default LAN: `192.168.2.1`
 - Default theme: `luci-theme-argon`
 - Package manager: APK-based snapshots; this project does not mix in opkg/iStore by default
 

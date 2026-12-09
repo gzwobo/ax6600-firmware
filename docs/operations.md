@@ -38,7 +38,7 @@ For one-off workflow changes, use package overrides:
 Examples:
 
 - `luci-app-ddns-go`
-- `-luci-app-passwall`
+- `-lucky`
 - `+luci-app-openclash`
 
 ## Rules For AI

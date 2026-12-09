@@ -57,8 +57,8 @@ English documentation is available below.
 - 基础与界面：`luci`、`luci-compat`、`luci-theme-argon`
 - 网络与 NSS：NSS 相关配置、`dnsmasq-full`、`irqbalance`、`ethtool`
 - HTTPS 与证书：`wget-ssl`、`ca-bundle`、`ca-certificates`
-- DNS：`smartdns`、`mosdns`、`adguardhome`
-- 代理：`luci-app-openclash`、`luci-app-passwall`
+- DNS：`mosdns`
+- 代理：`luci-app-openclash`
 - DDNS：`ddns-go`、`luci-app-ddns-go`
 - 远程连接：`zerotier`、`easytier`
 - 运维：`ttyd`、`luci-app-autoreboot`、`netdata`、`luci-app-statistics`
@@ -74,8 +74,8 @@ English documentation is available below.
 
 1. 不要在路由器上执行全量 `apk upgrade`。
 2. 需要升级时，从本仓库 Releases 下载新的 `sysupgrade.bin` 整包升级。
-3. OpenClash 和 PassWall 可以都编译进固件，但运行时建议只启用一个主透明代理。
-4. DNS 链路建议保持简单，不要让 AdGuardHome、mosdns、smartdns、OpenClash DNS 互相循环转发。
+3. OpenClash 是本固件唯一的透明代理栈，运行时无需在多个代理插件间切换。
+4. DNS 链路建议保持简单，不要让 mosdns 与 OpenClash DNS 互相循环转发。
 5. Docker 已内置，但建议接外置硬盘后再长期运行容器。
 6. zram 保持默认压缩算法，不强行切换到内核不支持的 zstd。
 7. LuCI 里的 `System -> Plugins` 是新版 LuCI 自带插件页，没有插件挂载时为空，属于正常现象。
@@ -172,7 +172,7 @@ Download the latest firmware from [Releases](https://github.com/zhyzhaogit/ax660
 - Main-branch builds publish prereleases when successful.
 - HTTPS package management support is built in through `wget-ssl`, `ca-bundle`, and `ca-certificates`.
 - Chinese LuCI translations are selected when available, but missing translations do not block releases.
-- Docker, Samba4, Diskman, USB storage, USB network adapters, OpenClash, PassWall, SmartDNS, MosDNS, AdGuardHome, ddns-go, EasyTier, and ZeroTier are compiled in by default.
+- Docker, Samba4, Diskman, USB storage, USB network adapters, OpenClash, MosDNS, ddns-go, EasyTier, and ZeroTier are compiled in by default.
 
 ## Which Image Should I Use?
 
@@ -186,8 +186,8 @@ Flashing is risky. Make sure you have a backup, a recovery path, and the correct
 ## Recommended Runtime Policy
 
 - Do not run a full `apk upgrade` on the router. Prefer flashing a newly built `sysupgrade.bin`.
-- Keep only one transparent proxy stack active at runtime. OpenClash and PassWall can both be installed, but they should not both own DNS and TPROXY rules at the same time.
-- Keep the DNS chain simple. Avoid circular forwarding between AdGuardHome, MosDNS, SmartDNS, and proxy DNS components.
+- OpenClash is the only transparent proxy stack in this build; there is no need to switch between multiple proxy plugins at runtime.
+- Keep the DNS chain simple. Avoid circular forwarding between MosDNS and OpenClash DNS.
 - Docker is included, but long-running containers are best used with external storage.
 - Keep zram on the kernel-supported default compression algorithm.
 

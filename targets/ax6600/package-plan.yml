@@ -30,11 +30,7 @@ profiles:
         required: false
       - name: "luci-i18n-autoreboot-zh-cn"
         required: false
-      - name: "luci-i18n-smartdns-zh-cn"
-        required: false
       - name: "luci-i18n-mosdns-zh-cn"
-        required: false
-      - name: "luci-i18n-passwall-zh-cn"
         required: false
       - name: "luci-i18n-zerotier-zh-cn"
         required: false
@@ -65,8 +61,6 @@ profiles:
 
   services:
     packages:
-      - "smartdns"
-      - "luci-app-smartdns"
       - name: "mosdns"
         assembled_any_of:
           - "CONFIG_PACKAGE_mosdns=y"
@@ -76,8 +70,6 @@ profiles:
           - "CONFIG_PACKAGE_luci-app-mosdns=y"
       - "luci-app-mosdns"
       - "geo2txt"
-      - "adguardhome"
-      - "luci-app-adguardhome"
       - "ddns-go"
       - "luci-app-ddns-go"
       - "luci-app-autoreboot"
@@ -97,15 +89,7 @@ profiles:
   proxy-stack:
     packages:
       - "luci-app-openclash"
-      - "luci-app-passwall"
       - "kmod-nft-tproxy"
-    config_markers:
-      - "CONFIG_PACKAGE_ipt2socks=y"
-      - "CONFIG_PACKAGE_kmod-nft-socket=y"
-      - "CONFIG_PACKAGE_kmod-nft-nat=y"
-      - "CONFIG_PACKAGE_luci-app-passwall_INCLUDE_SingBox=y"
-      - "CONFIG_PACKAGE_luci-app-passwall_INCLUDE_Xray=y"
-      - "CONFIG_PACKAGE_luci-app-passwall_INCLUDE_V2ray_Geodata=y"
 
   connectivity:
     packages:
@@ -160,7 +144,6 @@ sources:
     - "immortalwrt/luci"
   custom_feeds:
     - "vernesong/OpenClash"
-    - "Openwrt-Passwall/openwrt-passwall"
     - "sbwml/luci-app-mosdns"
     - "lisaac/luci-app-diskman"
     - "lisaac/luci-app-dockerman"

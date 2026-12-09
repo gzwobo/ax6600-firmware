@@ -30,9 +30,7 @@ These are already referenced by the `jdcloud_re-cs-02` device definition in the 
 - `luci-i18n-firewall-zh-cn`
 - `luci-i18n-ddns-go-zh-cn`
 - `luci-i18n-autoreboot-zh-cn`
-- `luci-i18n-smartdns-zh-cn`
 - `luci-i18n-mosdns-zh-cn`
-- `luci-i18n-passwall-zh-cn`
 - `luci-i18n-zerotier-zh-cn`
 - `luci-i18n-easytier-zh-cn`
 - `luci-i18n-lucky-zh-cn`
@@ -53,13 +51,9 @@ These are already referenced by the `jdcloud_re-cs-02` device definition in the 
 
 ### DNS / Daily Services
 
-- `smartdns`
-- `luci-app-smartdns`
 - `mosdns`
 - `luci-app-mosdns`
 - `geo2txt`
-- `adguardhome`
-- `luci-app-adguardhome`
 - `ddns-go`
 - `luci-app-ddns-go`
 - `luci-app-autoreboot`
@@ -79,13 +73,7 @@ These are already referenced by the `jdcloud_re-cs-02` device definition in the 
 ### Proxy Stack
 
 - `luci-app-openclash`
-- `luci-app-passwall`
-- PassWall runtime markers:
-  - `CONFIG_PACKAGE_luci-app-passwall_Nftables_Transparent_Proxy=y`
-  - `CONFIG_PACKAGE_luci-app-passwall_INCLUDE_SingBox=y`
-  - `CONFIG_PACKAGE_luci-app-passwall_INCLUDE_Xray=y`
-  - `CONFIG_PACKAGE_luci-app-passwall_INCLUDE_V2ray_Geodata=y`
-- Shared proxy support:
+- Proxy support:
   - `kmod-nft-tproxy`
 
 ### Remote Connectivity

@@ -10,6 +10,21 @@ default_enabled_profiles:
   - "plus-legacy"
 
 profiles:
+  services:
+    packages:
+      - "luci-app-mosdns"
+      - "mosdns"
+      - "geo2txt"
+      - "luci-app-autoreboot"
+      - "ttyd"
+      - "luci-app-ttyd"
+      - "luci-app-upnp"
+      - "luci-app-partexp"
+      - "luci-app-wolultra"
+      - "luci-app-p910nd"
+      - "luci-app-samba4"
+      - "samba4-server"
+
   plus-legacy:
     packages:
       - "ca-bundle"

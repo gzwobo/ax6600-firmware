@@ -1,0 +1,46 @@
+#!/bin/sh
+# Athena AX6600 出厂初始化：Docker 数据目录 / fw4 Docker 区域与转发 / 内置服务自启
+# 仅在无既有配置或缺少对应段时补齐，不覆盖用户已修改的配置
+
+# 1) Docker 数据根目录固定到 eMMC 数据分区（根 overlay 仅 ~1.9G 且为 loop/f2fs）
+if [ -f /etc/config/dockerd ]; then
+	cur_root="$(uci -q get dockerd.globals.data_root)"
+	case "$cur_root" in
+		""|/opt/docker|/opt/docker/)
+			uci -q set dockerd.globals.data_root='/mnt/mmcblk0p27/docker'
+			uci -q commit dockerd
+			;;
+	esac
+fi
+[ -d /mnt/mmcblk0p27 ] && mkdir -p /mnt/mmcblk0p27/docker
+
+# 2) fw4：Docker 区域以及与 lan/wan 的三向转发（否则 Docker 29 + fw4 下容器不能出网、局域网也访问不了映射端口）
+if [ -f /etc/config/firewall ]; then
+	changed=0
+	if ! uci -q get firewall.docker >/dev/null 2>&1; then
+		uci -q set firewall.docker=zone
+		uci -q set firewall.docker.name='docker'
+		uci -q set firewall.docker.network='docker'
+		uci -q set firewall.docker.input='ACCEPT'
+		uci -q set firewall.docker.output='ACCEPT'
+		uci -q set firewall.docker.forward='ACCEPT'
+		changed=1
+	fi
+	for pair in docker_wan:docker:wan lan_docker:lan:docker docker_lan:docker:lan; do
+		sec="${pair%%:*}"; rest="${pair#*:}"; src="${rest%%:*}"; dst="${rest#*:}"
+		if ! uci -q get "firewall.$sec" >/dev/null 2>&1; then
+			uci -q set "firewall.$sec=forwarding"
+			uci -q set "firewall.$sec.src=$src"
+			uci -q set "firewall.$sec.dest=$dst"
+			changed=1
+		fi
+	done
+	[ "$changed" = "1" ] && uci -q commit firewall
+fi
+
+# 3) 内置服务自启（与 overlay 中 /etc/rc.d 链接一致，防止构建期链接被清理）
+for s in istore tasks istoreenhance linkease-app-entry dockerman; do
+	[ -x "/etc/init.d/$s" ] && /etc/init.d/$s enable >/dev/null 2>&1
+done
+
+exit 0

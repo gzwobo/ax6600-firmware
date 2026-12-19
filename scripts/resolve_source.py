@@ -41,7 +41,8 @@ def resolve_source(manifest: dict, upstreams: dict, source_key: str, source_ref:
         raise ValueError(f"invalid source repository: {repository!r}")
 
     configured_branch = validate_ref(str(entry["branch"]))
-    resolved_ref = validate_ref(source_ref.strip() or configured_branch)
+    configured_ref = str(entry.get("ref", "")).strip()
+    resolved_ref = validate_ref(source_ref.strip() or configured_ref or configured_branch)
     return {
         "SOURCE_KEY": requested,
         "SOURCE_REPO": repository,

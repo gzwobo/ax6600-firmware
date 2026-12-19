@@ -27,12 +27,20 @@ python "${REPO_ROOT}/scripts/prune_conflicting_feed_packages.py" \
   --source-root "${SOURCE_DIR}" \
   --report "${CONFLICT_REPORT}"
 ./scripts/feeds install -a
-./scripts/feeds install -f -p mosdns mosdns luci-app-mosdns geo2txt
 python "${REPO_ROOT}/scripts/normalize_feed_versions.py" --source-root "${SOURCE_DIR}"
 python "${REPO_ROOT}/scripts/apply_feed_patches.py" \
   --source-root "${SOURCE_DIR}" \
   --patch-root "${REPO_ROOT}/patches/firmware-layer/feed-packages" \
   "${PATCH_REPORT_ARGS[@]}"
+
+# Legacy AX6600 profile (e947ea56) package/settings hooks ported from the
+# ones20250/Openwrt-AX6600 firmware pipeline; mosdns v5 clone provides luci-app-mosdns geo2txt.
+bash "${REPO_ROOT}/scripts/legacy_packages.sh" "${SOURCE_DIR}" || true
+bash "${REPO_ROOT}/.github/scripts/prepare-i2c-tools.sh" || true
+bash "${REPO_ROOT}/scripts/legacy_settings.sh" "${SOURCE_DIR}" || true
+
 cp "${ASSEMBLED_CONFIG}" .config
+bash "${REPO_ROOT}/.github/scripts/prepare-build-host.sh"
 make defconfig
+sed -i 's/^CONFIG_PACKAGE_luci-i18n-athena-led-zh-cn=y/# CONFIG_PACKAGE_luci-i18n-athena-led-zh-cn is not set/' .config
 popd >/dev/null

@@ -2,11 +2,11 @@ version: 1
 repositories:
   source-primary:
     role: primary-source
-    repo: zhyzhaogit/ax6600-source
-    branch: ax6600-stable
+    repo: ones20250/immortalwrt_ipq
+    branch: owrt
+    ref: e947ea564637fc4298be0a72ac718c0d8f97bccc
     enabled: true
-    note: Personal source repository configured by bootstrap_identity.py. Keep this
-      in sync with your actual GitHub repository names.
+    note: Legacy AX6600 baseline pinned to the commit running on the reference device.
   source-upstream:
     role: upstream-source
     repo: ones20250/immortalwrt_ipq

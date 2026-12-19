@@ -1,22 +1,21 @@
 version: 1
 current_selection:
   source_key: source-primary
-  source_repo: zhyzhaogit/ax6600-source
-  source_branch: ax6600-stable
+  source_repo: ones20250/immortalwrt_ipq
+  source_branch: owrt
   release_channel: stable
 known_good:
-- id: build-29699825316-2026-07-20
-  source_repo: zhyzhaogit/ax6600-source
-  source_branch: ax6600-stable
-  source_commit: 33de2be0eb62b6959c48d26b4b70376bf4d14d8c
-  kernel_line: '6.12'
-  nss_firmware_version: '11.4'
+- id: build-ones20250-owrt-e947ea56
+  source_repo: ones20250/immortalwrt_ipq
+  source_branch: owrt
+  source_commit: e947ea564637fc4298be0a72ac718c0d8f97bccc
+  kernel_line: '6.18'
+  nss_firmware_version: '12.5'
   config_profile: IPQ60XX-WIFI-YES
   patch_set_version: firmware-layer-v1
   build_status: success
   runtime_validation_status: pending
-  build_run_url: https://github.com/zhyzhaogit/ax6600-firmware/actions/runs/29699825316
-  notes: Build, required-feature, package-plan, and artifact gates passed. Hardware runtime qualification remains pending.
+  notes: Legacy AX6600 plugin parity baseline built through the ax6600-firmware pipeline.
 reference_state:
   reference-device-repo:
     repo: ones20250/Openwrt-AX6600

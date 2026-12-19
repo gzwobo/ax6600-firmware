@@ -142,11 +142,40 @@ jobs:
             --manifest targets/ax6600/manifest.yml \
             --output build/ax6600/runtime-overlay/etc/uci-defaults/99-ax6600-defaults
 
-      - name: Add custom Athena WiFi defaults
+      - name: Add legacy runtime overlay
         run: |
-          mkdir -p build/ax6600/runtime-overlay/etc/uci-defaults
-          cp config/ax6600/custom-overlay/etc/uci-defaults/99-athena-wifi build/ax6600/runtime-overlay/etc/uci-defaults/
-          chmod +x build/ax6600/runtime-overlay/etc/uci-defaults/99-athena-wifi
+          mkdir -p build/ax6600/runtime-overlay
+          cp -a config/ax6600/custom-overlay/. build/ax6600/runtime-overlay/
+          for f in \
+            bin/is-opkg \
+            etc/init.d/dockerman etc/init.d/istore etc/init.d/istoreenhance \
+            etc/init.d/linkease-app-entry etc/init.d/tasks \
+            etc/uci-defaults/95-athena-overlay-setup \
+            usr/bin/ks-cli \
+            usr/sbin/iStoreEnhance usr/sbin/linkease-app-entry \
+            usr/libexec/taskd \
+            usr/libexec/istore/backup usr/libexec/istore/docker usr/libexec/istore/overlay-backup \
+            usr/libexec/istore/ipv4-bin/curl usr/libexec/istore/ipv4-bin/wget \
+            usr/libexec/istore/mirror-bin/curl usr/libexec/istore/mirror-bin/wget \
+            usr/libexec/istorea/istoreenhance.sh usr/libexec/istoree/istoreenhance.sh; do
+            if [ -f "build/ax6600/runtime-overlay/$f" ]; then
+              chmod 755 "build/ax6600/runtime-overlay/$f"
+            fi
+          done
+          for f in \
+            usr/lib/lua/luci/controller/dockerman.lua \
+            usr/lib/lua/luci/model/docker.lua \
+            usr/lib/lua/luci/docker.lua \
+            usr/lib/lua/luci/model/cbi/dockerman/networks.lua \
+            etc/init.d/dockerman \
+            usr/lib/lua/luci/controller/store.lua \
+            usr/lib/lua/luci/controller/istoreenhance.lua \
+            usr/sbin/iStoreEnhance usr/bin/ks-cli bin/is-opkg; do
+            if [ ! -f "build/ax6600/runtime-overlay/$f" ]; then
+              echo "::error::runtime overlay missing required file: $f"
+              exit 1
+            fi
+          done
 
       - name: Assemble config
         run: |
@@ -192,6 +221,11 @@ jobs:
             reports/feed-patches-build.md \
             reports/feed-patches-build.json
           cp work/source/.config build/ax6600/final.config
+
+      - name: Prepare Rust toolchain
+        run: |
+          cd work/source
+          "$GITHUB_WORKSPACE/.github/scripts/prepare-rust.sh"
 
       - name: Render defconfig focus report
         run: |

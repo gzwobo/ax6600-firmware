@@ -16,20 +16,12 @@ release:
   name_prefix: "ax6600"
   timezone: "Asia/Shanghai"
   default_optional_profiles:
-    - "access-localization"
-    - "services"
-    - "observability"
-    - "memory-boost"
-    - "proxy-stack"
-    - "connectivity"
-    - "storage-nas"
-    - "usb-network"
-    - "docker"
+    - "plus-legacy"
 
 network_defaults:
   lan_ip: "192.168.2.1"
   ssid: "kam"
-  wifi_password_hint: "set-after-flash"
+  wifi_password_hint: "12345678"
   theme: "argon"
   luci_lang: "zh_cn"
 
@@ -37,7 +29,7 @@ source_selection:
   preferred_upstream: "source-primary"
   bootstrap_upstream: "source-primary"
   fallback_upstream: "fallback-upstream"
-  preferred_branch: "ax6600-stable"
+  preferred_branch: "owrt"
 
 config_fragments:
   base:
@@ -47,15 +39,7 @@ config_fragments:
     - "config/ax6600/20-network-tuning.config"
     - "config/ax6600/30-core-packages.config"
   optional_profiles:
-    access-localization: "config/ax6600/40-optional-profiles/access-localization.config"
-    services: "config/ax6600/40-optional-profiles/services.config"
-    observability: "config/ax6600/40-optional-profiles/observability.config"
-    memory-boost: "config/ax6600/40-optional-profiles/memory-boost.config"
-    proxy-stack: "config/ax6600/40-optional-profiles/proxy-stack.config"
-    connectivity: "config/ax6600/40-optional-profiles/connectivity.config"
-    storage-nas: "config/ax6600/40-optional-profiles/storage-nas.config"
-    usb-network: "config/ax6600/40-optional-profiles/usb-network.config"
-    docker: "config/ax6600/40-optional-profiles/docker.config"
+    plus-legacy: "config/ax6600/40-optional-profiles/plus-legacy.config"
 
 feeds_files:
   - "feeds/custom.conf"

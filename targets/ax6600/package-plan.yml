@@ -1,140 +1,79 @@
 version: 1
 target: ax6600
 
+# Packages provided by the upstream target definition/packages.sh in this legacy
+# e947ea56 firmware profile. These names are informational for release metadata.
 built_in_target_packages:
   - "luci-app-athena-led"
-  - "luci-i18n-athena-led-zh-cn"
 
 default_enabled_profiles:
-  - "access-localization"
-  - "services"
-  - "observability"
-  - "memory-boost"
-  - "proxy-stack"
-  - "connectivity"
-  - "storage-nas"
-  - "usb-network"
-  - "docker"
+  - "plus-legacy"
 
 profiles:
-  access-localization:
+  plus-legacy:
     packages:
       - "ca-bundle"
       - "ca-certificates"
       - "wget-ssl"
-      - name: "luci-i18n-base-zh-cn"
-        required: false
-      - name: "luci-i18n-firewall-zh-cn"
-        required: false
-      - name: "luci-i18n-ddns-go-zh-cn"
-        required: false
-      - name: "luci-i18n-autoreboot-zh-cn"
-        required: false
-      - name: "luci-i18n-mosdns-zh-cn"
-        required: false
-      - name: "luci-i18n-zerotier-zh-cn"
-        required: false
-      - name: "luci-i18n-easytier-zh-cn"
-        required: false
-      - name: "luci-i18n-lucky-zh-cn"
-        required: false
-      - name: "luci-i18n-diskman-zh-cn"
-        required: false
-      - name: "luci-i18n-dockerman-zh-cn"
-        required: false
-      - name: "luci-i18n-netdata-zh-cn"
-        required: false
-      - name: "luci-i18n-samba4-zh-cn"
-        required: false
-      - name: "luci-i18n-statistics-zh-cn"
-        required: false
-      - name: "luci-i18n-ttyd-zh-cn"
-        required: false
-      - name: "luci-i18n-upnp-zh-cn"
-        required: false
-      - name: "luci-i18n-wol-zh-cn"
-        required: false
-
-  memory-boost:
-    packages:
-      - "zram-swap"
-
-  services:
-    packages:
-      - name: "mosdns"
-        assembled_any_of:
-          - "CONFIG_PACKAGE_mosdns=y"
-          - "CONFIG_PACKAGE_luci-app-mosdns=y"
-        final_all_of:
-          - "CONFIG_FEED_mosdns=y"
-          - "CONFIG_PACKAGE_luci-app-mosdns=y"
+      - "luci-i18n-base-zh-cn"
       - "luci-app-mosdns"
       - "geo2txt"
-      - "ddns-go"
-      - "luci-app-ddns-go"
       - "luci-app-autoreboot"
       - "ttyd"
       - "luci-app-ttyd"
       - "luci-app-upnp"
-      - "luci-app-wol"
-      - "lucky"
-      - "luci-app-lucky"
-
-  observability:
-    packages:
-      - "netdata"
-      - "luci-app-netdata"
-      - "luci-app-statistics"
-
-  proxy-stack:
-    packages:
+      - "luci-app-partexp"
+      - "luci-app-wolultra"
+      - "luci-app-p910nd"
+      - "luci-app-samba4"
+      - "samba4-server"
+      - "luci-app-qca-ppe-qos"
+      - "qca-ppe-qos"
+      - "luci-app-fullconenat-sonic"
+      - "fullconenat-sonic"
+      - "luci-app-router-tool"
+      - "luci-app-arpbind"
+      - "athena-led"
+      - "luci-app-athena-led"
+      - "luci-theme-argon"
+      - "luci-app-package-manager"
       - "luci-app-openclash"
       - "kmod-nft-tproxy"
-
-  connectivity:
-    packages:
-      - "easytier"
-      - "luci-app-easytier"
-      - "zerotier"
-      - "luci-app-zerotier"
-
-  storage-nas:
-    packages:
-      - "block-mount"
-      - "kmod-usb3"
-      - "kmod-usb-storage"
-      - "kmod-usb-storage-uas"
-      - "kmod-fs-ext4"
-      - "kmod-fs-exfat"
-      - "kmod-fs-ntfs3"
-      - "e2fsprogs"
-      - "parted"
-      - "smartmontools"
-      - "blkid"
-      - "mdadm"
-      - "btrfs-progs"
-      - "lsblk"
-      - "luci-app-diskman"
-      - "samba4-server"
-      - "luci-app-samba4"
-
-  usb-network:
-    packages:
-      - "kmod-usb-net"
-      - "kmod-usb-net-rtl8152"
-      - "kmod-usb-net-asix-ax88179"
-      - "kmod-usb-net-cdc-ether"
-      - "kmod-usb-net-cdc-ncm"
-
-  docker:
-    packages:
+      - "v2ray-geoip"
+      - "v2ray-geosite"
+      - "geoview"
+      - "chinadns-ng"
       - "containerd"
       - "runc"
       - "docker"
       - "dockerd"
       - "docker-compose"
-      - "luci-lib-docker"
-      - "luci-app-dockerman"
+      - "tini"
+      - "block-mount"
+      - "e2fsprogs"
+      - "parted"
+      - "lsblk"
+      - "blkid"
+      - "kmod-fs-ext4"
+      - "kmod-fs-exfat"
+      - "kmod-fs-ntfs3"
+      - "kmod-usb-storage"
+      - "kmod-usb-storage-uas"
+      - "automount"
+      - "kmod-usb-net"
+      - "kmod-usb-net-rtl8152"
+      - "kmod-usb-net-asix-ax88179"
+      - "kmod-usb-net-qmi-wwan"
+      - "kmod-usb-net-qmi-wwan-fibocom"
+      - "kmod-usb-net-qmi-wwan-quectel"
+      - "ethtool"
+      - "ip-full"
+      - "tcping"
+      - "arp-scan"
+      - "btop"
+      - "htop"
+      - "wireguard-tools"
+      - "luci-proto-wireguard"
 
 sources:
   built_in:
@@ -143,10 +82,10 @@ sources:
     - "immortalwrt/packages"
     - "immortalwrt/luci"
   custom_feeds:
+    - "Openwrt-Passwall/openwrt-passwall-packages"
+  custom_packages:
     - "vernesong/OpenClash"
-    - "sbwml/luci-app-mosdns"
-    - "lisaac/luci-app-diskman"
-    - "lisaac/luci-app-dockerman"
-    - "lisaac/luci-lib-docker"
-    - "EasyTier/luci-app-easytier"
-    - "sirpdboy/luci-app-lucky"
+    - "sirpdboy/luci-app-partexp"
+    - "ones20250/packages (luci-app-timewol/luci-app-wolplus/luci-app-wolultra)"
+    - "sbwml/luci-app-mosdns v5"
+    - "unraveloop/JDC-AX6600-Athena-LED-Controller v2.4.0"

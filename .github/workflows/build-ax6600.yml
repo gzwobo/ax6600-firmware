@@ -225,7 +225,7 @@ jobs:
       - name: Prepare Rust toolchain
         run: |
           cd work/source
-          "$GITHUB_WORKSPACE/.github/scripts/prepare-rust.sh"
+          bash "$GITHUB_WORKSPACE/.github/scripts/prepare-rust.sh"
 
       - name: Render defconfig focus report
         run: |

@@ -170,7 +170,9 @@ jobs:
             etc/init.d/dockerman \
             usr/lib/lua/luci/controller/store.lua \
             usr/lib/lua/luci/controller/istoreenhance.lua \
-            usr/sbin/iStoreEnhance usr/bin/ks-cli bin/is-opkg; do
+            usr/sbin/iStoreEnhance usr/bin/ks-cli bin/is-opkg \
+            www/luci-static/resources/dockerman/tar.min.js \
+            usr/share/linkeasefull/desktop-apps.d/20-kspeeder.json; do
             if [ ! -f "build/ax6600/runtime-overlay/$f" ]; then
               echo "::error::runtime overlay missing required file: $f"
               exit 1
